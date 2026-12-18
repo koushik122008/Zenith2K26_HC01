@@ -1,0 +1,24 @@
+# Data and model artifacts (download separately — see README.md)
+data/
+models/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+*.tsbuildinfo
+
+# Logs and local runtime files
+*.log
+FULL_CODE/backend/data/*.db
+FULL_CODE/backend/data/*.db-wal
+FULL_CODE/backend/data/*.db-shm
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,77 @@
+You are working on the ZENITH '26 hackathon project H1_OPD_Triage_Assistant.
+The project root is at: C:\Users\koush\.kiro\crew\uploads\triage_code\H1_OPD_Triage_Assistant-main
+
+Fix ALL of the following compliance issues so the project fully satisfies the ZENITH '26 Prototype Building Guidelines and PACK_README submission rules:
+
+═══════════════════════════════════════════════════════
+FIX 1 — Remove data/ from the zip (gitignore it properly)
+═══════════════════════════════════════════════════════
+The `data/` folder is already in .gitignore but it is physically present in the project.
+Do NOT delete the data files (they are needed to run the project).
+Instead, make sure .gitignore correctly lists `data/` so it is excluded when someone
+does a fresh `git clone` and zips. The README must tell the user where to put the data.
+
+═══════════════════════════════════════════════════════
+FIX 2 — Remove extra files from top level
+═══════════════════════════════════════════════════════
+The guidelines say the top level of the zip must contain ONLY:
+  README.md, submission/, FULL_CODE/, .gitignore  (and optionally LICENSE)
+
+Currently these extra items are at top level and must NOT be there:
+  - baseline/                     → move into FULL_CODE/
+  - evaluate.py                   → move into FULL_CODE/
+  - baseline_train_predictions.csv → delete (it is a generated output, not needed)
+  - sample_submission.csv         → delete (provided by hackathon pack, not team code)
+  - score_train.json              → delete (generated output)
+  - PACK_README.md                → it is allowed to stay as documentation, keep it
+
+After moving baseline/ and evaluate.py into FULL_CODE/, update any import paths
+inside evaluate.py, train.py, baseline.py that reference them so the code still works.
+
+═══════════════════════════════════════════════════════
+FIX 3 — Add models/ to .gitignore
+═══════════════════════════════════════════════════════
+Open .gitignore and add this line:
+  models/
+
+The current .gitignore is missing it. The guidelines explicitly require it.
+
+═══════════════════════════════════════════════════════
+FIX 4 — Update README.md with data location instructions
+═══════════════════════════════════════════════════════
+In the README.md (top level), find the Quick Start / Requirements section.
+Add a clear instruction like:
+
+  "Download the dataset from the ZENITH '26 portal (zenith2k26.tech) and place
+   the extracted files into a folder named `data/` at the project root, next to
+   README.md. The required files are: intake_train.csv, intake_test.csv,
+   train_labels.csv, arrival_log.csv, triage_primer.md, red_flag_codes.csv,
+   departments.csv."
+
+Also add where to get the trained ML artifacts if someone wants to skip retraining:
+  "Pre-trained model artifacts are included in FULL_CODE/triage_ml/artifacts/.
+   To retrain from scratch, run: cd FULL_CODE && python -m triage_ml.train"
+
+═══════════════════════════════════════════════════════
+FIX 5 — Remove PROMPT.md and DESIGN_NOTES.md from FULL_CODE/
+═══════════════════════════════════════════════════════
+Delete these two files from FULL_CODE/:
+  - FULL_CODE/PROMPT.md
+  - FULL_CODE/DESIGN_NOTES.md
+
+These are internal build files that expose the AI generation prompt. They must not
+be in the submission zip.
+
+═══════════════════════════════════════════════════════
+VERIFY after all fixes
+═══════════════════════════════════════════════════════
+After making all changes, confirm:
+1. Top-level contains only: README.md, submission/, FULL_CODE/, .gitignore, PACK_README.md
+2. submission/H1_predictions.csv has exactly 8872 rows + header
+3. .gitignore lists: data/, models/, node_modules/, .venv/, .env
+4. README.md has the data location and artifact instructions
+5. FULL_CODE/ still runs: cd FULL_CODE/backend && python run.py works
+6. No PROMPT.md or DESIGN_NOTES.md anywhere in the project
+7. Any code that imported evaluate.py or baseline/ still has correct relative paths
+
+Report what was changed and confirm each of the 5 fixes is done.
